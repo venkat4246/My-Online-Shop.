@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - My Online Shop</title>
+
+  <!-- Firebase (Modular v9) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD5k0vczMqa0v_0DnuDNbW7R3I4MSF_Ogk",
+      authDomain: "my-shop-2a9e6.firebaseapp.com",
+      projectId: "my-shop-2a9e6",
+      storageBucket: "my-shop-2a9e6.firebasestorage.app",
+      messagingSenderId: "818836822544",
+      appId: "1:818836822544:web:ef71e66def09ad100b4895"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    window.login = async function () {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById("status").textContent = "✅ Logged in!";
+        window.location.href = "index.html";
+      } catch (err) {
+        document.getElementById("status").textContent = "❌ " + err.message;
+      }
+    };
+
+    window.signup = async function () {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        document.getElementById("status").textContent = "✅ Account created!";
+      } catch (err) {
+        document.getElementById("status").textContent = "❌ " + err.message;
+      }
+    };
+  </script>
+
+  <style>
+    body { font-family: Arial; padding: 30px; background: #f0f0f0; }
+    .form-box { max-width: 400px; background: white; padding: 20px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    input, button { width: 100%; padding: 10px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Login / Signup</h2>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+    <button onclick="signup()">Sign Up</button>
+    <p id="status"></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders - Online Shop</title>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD5k0vczMqa0v_0DnuDNbW7R3I4MSF_Ogk",
+      authDomain: "my-shop-2a9e6.firebaseapp.com",
+      databaseURL: "https://my-shop-2a9e6-default-rtdb.firebaseio.com",
+      projectId: "my-shop-2a9e6",
+      storageBucket: "my-shop-2a9e6.firebasestorage.app",
+      messagingSenderId: "818836822544",
+      appId: "1:818836822544:web:ef71e66def09ad100b4895"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    onAuthStateChanged(auth, user => {
+      if (!user) {
+        alert("Please log in to view your orders.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const ordersRef = ref(db, "orders");
+      onValue(ordersRef, snapshot => {
+        const orders = snapshot.val();
+        const list = document.getElementById("orders-list");
+        list.innerHTML = "";
+
+        for (const id in orders) {
+          const order = orders[id];
+          if (order.userId === user.uid) {
+            const li = document.createElement("li");
+            li.innerHTML = `
+              <strong>Date:</strong> ${new Date(order.date).toLocaleString()}<br>
+              <strong>Name:</strong> ${order.name}<br>
+              <strong>Items:</strong>
+              <ul>
+                ${order.items.map(item => `<li>${item.name} × ${item.quantity} - ?${item.price * item.quantity}</li>`).join("")}
+              </ul>
+              <strong>Paid:</strong> ?${order.items.reduce((total, i) => total + i.price * i.quantity, 0)}<br><hr>
+            `;
+            list.appendChild(li);
+          }
+        }
+
+        if (list.innerHTML === "") {
+          list.innerHTML = "<p>No orders found.</p>";
+        }
+      });
+    });
+  </script>
+  <style>
+    body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+    .container { background: white; max-width: 700px; margin: auto; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2 { text-align: center; }
+    ul { list-style: none; padding: 0; }
+    li { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>My Orders</h2>
+    <ul id="orders-list">Loading...</ul>
+  </div>
+<div id="user-bar" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #eee;">
+  <div><strong>?? My Online Shop</strong></div>
+  <div>
+    <a href="my-orders.html" style="margin-right: 15px;">?? My Orders</a>
+    <button onclick="logout()" style="background: crimson; color: white; border: none; padding: 5px 10px; cursor: pointer;">Logout</button>
+  </div>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+  import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD5k0vczMqa0v_0DnuDNbW7R3I4MSF_Ogk",
+    authDomain: "my-shop-2a9e6.firebaseapp.com",
+    projectId: "my-shop-2a9e6",
+    storageBucket: "my-shop-2a9e6.firebasestorage.app",
+    messagingSenderId: "818836822544",
+    appId: "1:818836822544:web:ef71e66def09ad100b4895"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.logout = () => {
+    signOut(auth).then(() => {
+      alert("You have been logged out.");
+      window.location.href = "login.html";
+    });
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      // Optional: redirect or show login link
+    }
+  });
+</script>
+</body>
+</html>

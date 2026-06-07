@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Online Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="user-bar" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #eee;">
+  <div>
+    <strong>?? My Online Shop</strong>
+  </div>
+  <div>
+    <a href="my-orders.html" style="margin-right: 15px;">?? My Orders</a>
+    <button onclick="logout()" style="background: crimson; color: white; border: none; padding: 5px 10px; cursor: pointer;">Logout</button>
+  </div>
+</div>
+
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+  <h1>My Online Shop</h1>
+  <nav>
+    <a href="my-orders.html" style="margin-left: 20px; text-decoration: none; background: #007bff; color: white; padding: 10px; border-radius: 5px;">
+      ?? My Orders
+    </a>
+  </nav>
+</header>
+
+  <main>
+<div style="text-align:center; margin-top: 30px;">
+  <a href="my-orders.html" style="background: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;">
+    View My Orders
+  </a>
+</div>
+
+    <div class="products">
+      <div class="product">
+        <img src="https://images.app.goo.gl/kMum64GvReoWzMvE6/200" alt="T-Shirt">
+        <h2>Cool T-Shirt</h2>
+        <p>Price: ?499</p>
+        <button onclick="addToCart('Cool T-Shirt', 499)">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="https://images.app.goo.gl/UZVGwLkU6fzqoFnG6/200" alt="Shoes">
+        <h2>Running Shoes</h2>
+        <p>Price: ?1299</p>
+        <button onclick="addToCart('Running Shoes', 1299)">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="https://images.app.goo.gl/dH15Vf14Msco9Zb18/200" alt="Backpack">
+        <h2>Stylish Backpack</h2>
+        <p>Price: ?899</p>
+        <button onclick="addToCart('Stylish Backpack', 899)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="cart">
+      <h2>Shopping Cart</h2>
+      <ul id="cart-items"></ul>
+      <p><strong>Total: ?<span id="cart-total">0</span></strong></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 My Shop</p>
+  </footer>
+
+  <script src="script.js"></script>
+<script>
+  firebase.auth().onAuthStateChanged(user => {
+    if (user) {
+      document.body.insertAdjacentHTML("afterbegin", `<p style="text-align:right">?? Hello, ${user.email}</p>`);
+    }
+  });
+</script>
+<div id="user-bar" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #eee;">
+  <div><strong>?? My Online Shop</strong></div>
+  <div>
+    <a href="my-orders.html" style="margin-right: 15px;">?? My Orders</a>
+    <button onclick="logout()" style="background: crimson; color: white; border: none; padding: 5px 10px; cursor: pointer;">Logout</button>
+  </div>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+  import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD5k0vczMqa0v_0DnuDNbW7R3I4MSF_Ogk",
+    authDomain: "my-shop-2a9e6.firebaseapp.com",
+    projectId: "my-shop-2a9e6",
+    storageBucket: "my-shop-2a9e6.firebasestorage.app",
+    messagingSenderId: "818836822544",
+    appId: "1:818836822544:web:ef71e66def09ad100b4895"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.logout = () => {
+    signOut(auth).then(() => {
+      alert("You have been logged out.");
+      window.location.href = "login.html";
+    });
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      // Optional: redirect or show login link
+    }
+  });
+</script>
+</body>
+</html>
+</main>
+<div style="margin: 20px;">
+  <a href="checkout.html">
+    <button style="padding: 10px; background: orange; color: white; border: none;">
+      Go to Checkout
+    </button>
+  </a>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+  import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD5k0vczMqa0v_0DnuDNbW7R3I4MSF_Ogk",
+    authDomain: "my-shop-2a9e6.firebaseapp.com",
+    projectId: "my-shop-2a9e6",
+    storageBucket: "my-shop-2a9e6.firebasestorage.app",
+    messagingSenderId: "818836822544",
+    appId: "1:818836822544:web:ef71e66def09ad100b4895"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.logout = () => {
+    signOut(auth).then(() => {
+      alert("You have been logged out.");
+      window.location.href = "login.html";
+    });
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      // Optional: redirect non-logged-in users
+    }
+  });
+</script>
